@@ -88,9 +88,9 @@ def export_profile_csv(request):
     writer = csv.writer(response)
     writer.writerow(['username', 'bio', 'avatar'])
     writer.writerow([
-        user.username,
-        profile.bio,
-        profile.avatar.url if profile.avatar else ''
+    strict_safe_csv(user.username),
+    strict_safe_csv(profile.bio),
+    profile.avatar.url if profile.avatar else ''
     ])
 
     return response
