@@ -10,19 +10,10 @@ from django.http import HttpResponse, Http404
 from django.contrib.auth.models import User
 
 
-#  Against CSV Injection
+# NO SECURITY - VULNERABLE VERSION
 def strict_safe_csv(value):
-    if not value:
-        return value
-
-    # deny by default
-    value = re.sub(r'[^\w\s.,!?-_]', '', value)
-
-    # Security for CSV Injection
-    if value and value[0] in ('=', '+', '-', '@'):
-        value = "'" + value
-
     return value
+
 
 
 def index(request):
@@ -87,10 +78,12 @@ def export_profile_csv(request):
 
     writer = csv.writer(response)
     writer.writerow(['username', 'bio', 'avatar'])
+
+    # VULNERABLE: no sanitization at all
     writer.writerow([
-    strict_safe_csv(user.username),
-    strict_safe_csv(profile.bio),
-    profile.avatar.url if profile.avatar else ''
+        user.username,
+        profile.bio,
+        profile.avatar.url if profile.avatar else ''
     ])
 
     return response
