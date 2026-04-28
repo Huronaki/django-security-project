@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Users Profile {{ request.user.username }}{% endblock %}
+
+{% block content %}
+<h2>Users Profile {{ request.user.username }}</h2>
+
+{% if profile.avatar %}
+  <img src="{{ profile.avatar.url }}" alt="Аватар" width="150" />
+{% else %}
+  <p>Avatar is not uploaded</p>
+{% endif %}
+
+<p>About me:</p>
+<p>{{ profile.bio|linebreaks }}</p>
+
+<div class="button-group">
+  <a href="{% url 'edit_profile' %}" class="btn">Edit</a>
+  <a href="{% url 'export_csv' %}" class="btn">Download CSV</a>
+</div>
+{% endblock %}
